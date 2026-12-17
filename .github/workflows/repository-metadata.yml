@@ -1,0 +1,15 @@
+
+name: Get Repository Metadata
+
+on:
+  workflow_dispatch:
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display GitHub IDs
+        run: |
+          echo "Repository ID: ${{ github.repository_id }}"
+          echo "Owner ID: ${{ github.repository_owner_id }}"
