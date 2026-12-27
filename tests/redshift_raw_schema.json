@@ -1,0 +1,1771 @@
+﻿{
+    "Records": [
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "event_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "session_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "user_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "order_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "restaurant_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "event_name"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "event_timestamp"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "ingested_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 9
+            },
+            {
+                "stringValue": "promo_code"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 10
+            },
+            {
+                "stringValue": "device_platform"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 11
+            },
+            {
+                "stringValue": "app_version"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 12
+            },
+            {
+                "stringValue": "city"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "app_events"
+            },
+            {
+                "longValue": 13
+            },
+            {
+                "stringValue": "event_properties"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "courier_shifts_incentives"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "shift_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "courier_shifts_incentives"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "courier_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "courier_shifts_incentives"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "city"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "courier_shifts_incentives"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "vehicle_type"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "courier_shifts_incentives"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "shift_start_ts"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "courier_shifts_incentives"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "shift_end_ts"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "courier_shifts_incentives"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "base_hourly_rate"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "courier_shifts_incentives"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "peak_bonus_per_order"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "couriers"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "courier_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "couriers"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "full_name"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "couriers"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "phone_number"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "couriers"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "city"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "couriers"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "vehicle_type"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "couriers"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "created_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "couriers"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "source_extracted_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "ping_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "courier_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "order_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "ping_timestamp"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "received_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "latitude"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "longitude"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "speed_kmh"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 9
+            },
+            {
+                "stringValue": "heading_deg"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 10
+            },
+            {
+                "stringValue": "accuracy_m"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 11
+            },
+            {
+                "stringValue": "courier_status"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "driver_gps_pings"
+            },
+            {
+                "longValue": 12
+            },
+            {
+                "stringValue": "battery_pct"
+            },
+            {
+                "stringValue": "bigint"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "campaign_promo_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "campaign_name"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "promo_code"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "discount_type"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "discount_value"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "min_order_subtotal"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "start_date"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "end_date"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "marketing_campaigns_promos"
+            },
+            {
+                "longValue": 9
+            },
+            {
+                "stringValue": "target_city"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "order_item_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "order_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "item_name"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "item_category"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "quantity"
+            },
+            {
+                "stringValue": "bigint"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "unit_price"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "line_total"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "created_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "order_items"
+            },
+            {
+                "longValue": 9
+            },
+            {
+                "stringValue": "source_extracted_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "order_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "user_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "restaurant_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "delivery_latitude"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "delivery_longitude"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "courier_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "promo_code"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "order_status"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 9
+            },
+            {
+                "stringValue": "subtotal_amount"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 10
+            },
+            {
+                "stringValue": "delivery_fee"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 11
+            },
+            {
+                "stringValue": "discount_amount"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 12
+            },
+            {
+                "stringValue": "total_amount"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 13
+            },
+            {
+                "stringValue": "placed_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 14
+            },
+            {
+                "stringValue": "preparing_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 15
+            },
+            {
+                "stringValue": "picked_up_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 16
+            },
+            {
+                "stringValue": "delivered_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 17
+            },
+            {
+                "stringValue": "cancelled_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 18
+            },
+            {
+                "stringValue": "updated_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "orders"
+            },
+            {
+                "longValue": 19
+            },
+            {
+                "stringValue": "source_extracted_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "payment_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "order_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "payment_method"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "payment_status"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "amount"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "currency"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "provider_txn_ref"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "attempt_number"
+            },
+            {
+                "stringValue": "bigint"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 9
+            },
+            {
+                "stringValue": "created_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 10
+            },
+            {
+                "stringValue": "updated_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "payments"
+            },
+            {
+                "longValue": 11
+            },
+            {
+                "stringValue": "source_extracted_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "restaurant_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "restaurant_name"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "cuisine_type"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "city"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "street_address"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "latitude"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "longitude"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "avg_prep_time_mins"
+            },
+            {
+                "stringValue": "bigint"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 9
+            },
+            {
+                "stringValue": "is_active"
+            },
+            {
+                "stringValue": "boolean"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 10
+            },
+            {
+                "stringValue": "created_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 11
+            },
+            {
+                "stringValue": "updated_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "restaurants"
+            },
+            {
+                "longValue": 12
+            },
+            {
+                "stringValue": "source_extracted_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "restuarant_commission_contracts"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "contract_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "restuarant_commission_contracts"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "restaurant_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "restuarant_commission_contracts"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "restaurant_name"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "restuarant_commission_contracts"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "commission_pct"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "restuarant_commission_contracts"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "onboarding_fee"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "restuarant_commission_contracts"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "effective_from"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "restuarant_commission_contracts"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "effective_to"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "support_refunds_disputes"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "ticket_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "support_refunds_disputes"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "order_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "support_refunds_disputes"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "reason"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "support_refunds_disputes"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "refund_amount"
+            },
+            {
+                "stringValue": "double precision"
+            }
+        ],
+        [
+            {
+                "stringValue": "support_refunds_disputes"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "status"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "support_refunds_disputes"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "created_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 1
+            },
+            {
+                "stringValue": "user_id"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 2
+            },
+            {
+                "stringValue": "full_name"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 3
+            },
+            {
+                "stringValue": "email"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 4
+            },
+            {
+                "stringValue": "phone_number"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 5
+            },
+            {
+                "stringValue": "city"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 6
+            },
+            {
+                "stringValue": "signup_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 7
+            },
+            {
+                "stringValue": "account_status"
+            },
+            {
+                "stringValue": "character varying"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 8
+            },
+            {
+                "stringValue": "updated_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ],
+        [
+            {
+                "stringValue": "users"
+            },
+            {
+                "longValue": 9
+            },
+            {
+                "stringValue": "source_extracted_at"
+            },
+            {
+                "stringValue": "timestamp without time zone"
+            }
+        ]
+    ],
+    "ColumnMetadata": [
+        {
+            "isCaseSensitive": true,
+            "isCurrency": false,
+            "isSigned": false,
+            "label": "table_name",
+            "name": "table_name",
+            "nullable": 1,
+            "precision": 128,
+            "scale": 0,
+            "schemaName": "",
+            "tableName": "",
+            "typeName": "varchar",
+            "length": 0
+        },
+        {
+            "isCaseSensitive": false,
+            "isCurrency": false,
+            "isSigned": true,
+            "label": "ordinal_position",
+            "name": "ordinal_position",
+            "nullable": 1,
+            "precision": 10,
+            "scale": 0,
+            "schemaName": "information_schema",
+            "tableName": "columns",
+            "typeName": "int4",
+            "length": 0
+        },
+        {
+            "isCaseSensitive": true,
+            "isCurrency": false,
+            "isSigned": false,
+            "label": "column_name",
+            "name": "column_name",
+            "nullable": 1,
+            "precision": 128,
+            "scale": 0,
+            "schemaName": "",
+            "tableName": "",
+            "typeName": "varchar",
+            "length": 0
+        },
+        {
+            "isCaseSensitive": true,
+            "isCurrency": false,
+            "isSigned": false,
+            "label": "data_type",
+            "name": "data_type",
+            "nullable": 1,
+            "precision": 128,
+            "scale": 0,
+            "schemaName": "",
+            "tableName": "",
+            "typeName": "varchar",
+            "length": 0
+        }
+    ],
+    "TotalNumRows": 122
+}

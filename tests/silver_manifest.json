@@ -1,0 +1,422 @@
+{
+  "project": "CDEBite",
+  "layer": "Silver",
+  "silver_run_id": "silver_20261226T001154Z",
+  "created_at_utc": "2026-12-26T00:12:18.457401+00:00",
+  "source_bronze_run_id": "manual__2026-12-21T07:22:25.819192+00:00",
+  "source_bronze_created_at_utc": "2026-12-21T07:54:17.728715+00:00",
+  "bucket": "cdebite-data-6163",
+  "datasets": {
+    "postgres.users": {
+      "s3_key": "silver/postgres/users/data.parquet",
+      "row_count": 2000,
+      "column_count": 9,
+      "columns": [
+        "source_extracted_at",
+        "city",
+        "email",
+        "user_id",
+        "full_name",
+        "signup_at",
+        "updated_at",
+        "phone_number",
+        "account_status"
+      ]
+    },
+    "postgres.restaurants": {
+      "s3_key": "silver/postgres/restaurants/data.parquet",
+      "row_count": 120,
+      "column_count": 12,
+      "columns": [
+        "source_extracted_at",
+        "city",
+        "latitude",
+        "is_active",
+        "longitude",
+        "created_at",
+        "updated_at",
+        "cuisine_type",
+        "restaurant_id",
+        "street_address",
+        "restaurant_name",
+        "avg_prep_time_mins"
+      ]
+    },
+    "postgres.couriers": {
+      "s3_key": "silver/postgres/couriers/data.parquet",
+      "row_count": 150,
+      "column_count": 7,
+      "columns": [
+        "source_extracted_at",
+        "city",
+        "full_name",
+        "courier_id",
+        "created_at",
+        "phone_number",
+        "vehicle_type"
+      ]
+    },
+    "postgres.orders": {
+      "s3_key": "silver/postgres/orders/data.parquet",
+      "row_count": 15500,
+      "column_count": 19,
+      "columns": [
+        "source_extracted_at",
+        "user_id",
+        "order_id",
+        "placed_at",
+        "courier_id",
+        "promo_code",
+        "updated_at",
+        "cancelled_at",
+        "delivered_at",
+        "delivery_fee",
+        "order_status",
+        "picked_up_at",
+        "preparing_at",
+        "total_amount",
+        "restaurant_id",
+        "discount_amount",
+        "subtotal_amount",
+        "delivery_latitude",
+        "delivery_longitude"
+      ]
+    },
+    "postgres.order_items": {
+      "s3_key": "silver/postgres/order_items/data.parquet",
+      "row_count": 38754,
+      "column_count": 9,
+      "columns": [
+        "source_extracted_at",
+        "order_id",
+        "quantity",
+        "item_name",
+        "created_at",
+        "line_total",
+        "unit_price",
+        "item_category",
+        "order_item_id"
+      ]
+    },
+    "postgres.payments": {
+      "s3_key": "silver/postgres/payments/data.parquet",
+      "row_count": 17327,
+      "column_count": 11,
+      "columns": [
+        "source_extracted_at",
+        "amount",
+        "currency",
+        "order_id",
+        "created_at",
+        "payment_id",
+        "updated_at",
+        "attempt_number",
+        "payment_method",
+        "payment_status",
+        "provider_txn_ref"
+      ]
+    },
+    "google_drive.courier_shifts_incentives": {
+      "s3_key": "silver/google_drive/courier_shifts_incentives/data.parquet",
+      "row_count": 3472,
+      "column_count": 8,
+      "columns": [
+        "shift_id",
+        "courier_id",
+        "city",
+        "vehicle_type",
+        "shift_start_ts",
+        "shift_end_ts",
+        "base_hourly_rate",
+        "peak_bonus_per_order"
+      ]
+    },
+    "google_drive.marketing_campaigns_promos": {
+      "s3_key": "silver/google_drive/marketing_campaigns_promos/data.parquet",
+      "row_count": 5,
+      "column_count": 9,
+      "columns": [
+        "campaign_promo_id",
+        "campaign_name",
+        "promo_code",
+        "discount_type",
+        "discount_value",
+        "min_order_subtotal",
+        "start_date",
+        "end_date",
+        "target_city"
+      ]
+    },
+    "google_drive.restuarant_commission_contracts": {
+      "s3_key": "silver/google_drive/restuarant_commission_contracts/data.parquet",
+      "row_count": 240,
+      "column_count": 7,
+      "columns": [
+        "contract_id",
+        "restaurant_id",
+        "restaurant_name",
+        "commission_pct",
+        "onboarding_fee",
+        "effective_from",
+        "effective_to"
+      ]
+    },
+    "google_drive.support_refunds_disputes": {
+      "s3_key": "silver/google_drive/support_refunds_disputes/data.parquet",
+      "row_count": 662,
+      "column_count": 6,
+      "columns": [
+        "ticket_id",
+        "order_id",
+        "reason",
+        "refund_amount",
+        "status",
+        "created_at"
+      ]
+    },
+    "s3.app_events": {
+      "s3_key": "silver/s3/app_events/data.parquet",
+      "row_count": 77490,
+      "column_count": 13,
+      "columns": [
+        "event_id",
+        "session_id",
+        "user_id",
+        "order_id",
+        "restaurant_id",
+        "event_name",
+        "event_timestamp",
+        "ingested_at",
+        "promo_code",
+        "device_platform",
+        "app_version",
+        "city",
+        "event_properties"
+      ]
+    },
+    "s3.driver_gps_pings": {
+      "s3_key": "silver/s3/driver_gps_pings/data.parquet",
+      "row_count": 79241,
+      "column_count": 12,
+      "columns": [
+        "ping_id",
+        "courier_id",
+        "order_id",
+        "ping_timestamp",
+        "received_at",
+        "latitude",
+        "longitude",
+        "speed_kmh",
+        "heading_deg",
+        "accuracy_m",
+        "courier_status",
+        "battery_pct"
+      ]
+    }
+  },
+  "validation": {
+    "status": "PASSED",
+    "total_checks": 37,
+    "passed": 37,
+    "failed": 0,
+    "checks": [
+      {
+        "check": "postgres.users.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "postgres.restaurants.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "postgres.couriers.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "postgres.orders.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "postgres.order_items.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "postgres.payments.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "google_drive.courier_shifts_incentives.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "google_drive.marketing_campaigns_promos.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "google_drive.restuarant_commission_contracts.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "google_drive.support_refunds_disputes.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "s3.app_events.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "s3.driver_gps_pings.primary_key",
+        "status": "PASSED",
+        "null_keys": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "check": "postgres.users.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "postgres.restaurants.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "postgres.couriers.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "postgres.orders.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "postgres.order_items.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "postgres.payments.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "google_drive.courier_shifts_incentives.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "google_drive.marketing_campaigns_promos.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "google_drive.restuarant_commission_contracts.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "google_drive.support_refunds_disputes.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "s3.app_events.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "s3.driver_gps_pings.duplicate_key_count",
+        "status": "PASSED",
+        "duplicate_key_rows": 0
+      },
+      {
+        "check": "postgres.orders.user_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "postgres.orders.restaurant_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "postgres.orders.courier_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "postgres.order_items.order_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "postgres.payments.order_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "google_drive.courier_shifts_incentives.courier_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "google_drive.restuarant_commission_contracts.restaurant_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "google_drive.support_refunds_disputes.order_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "s3.app_events.user_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "s3.app_events.order_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "s3.app_events.restaurant_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "s3.driver_gps_pings.courier_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      },
+      {
+        "check": "s3.driver_gps_pings.order_id",
+        "status": "PASSED",
+        "orphan_count": 0
+      }
+    ]
+  }
+}
