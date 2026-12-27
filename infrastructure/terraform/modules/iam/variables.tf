@@ -28,3 +28,8 @@ variable "cloudwatch_log_group_arns" {
   description = "CloudWatch log group ARNs accessible by EC2"
   type        = list(string)
 }
+
+variable "ecr_repository_arn" {
+  description = "ECR repository ARN for GitHub Actions image publishing"
+  type        = string
+}

@@ -1,0 +1,41 @@
+# Git
+.git
+.gitignore
+
+# Python environments and caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Terraform generated files and state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# dbt generated files
+transformations/target/
+transformations/logs/
+transformations/dbt_packages/
+
+# Airflow generated files
+orchestration/airflow/logs/
+orchestration/airflow/config/
+
+# General generated files
+logs/
+*.log
+.DS_Store
+Thumbs.db

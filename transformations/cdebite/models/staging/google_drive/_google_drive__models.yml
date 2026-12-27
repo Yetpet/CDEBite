@@ -1,0 +1,127 @@
+version: 2
+models:
+- name: stg_restuarant_commission_contracts
+  description: Restaurant commission agreements with effective periods. A restaurant may have multiple contracts
+    over time.
+  columns:
+  - name: contract_id
+    description: Unique restaurant commission contract identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: restaurant_id
+    description: Unique restaurant identifier or restaurant reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_restaurants')
+          field: restaurant_id
+  - name: restaurant_name
+    description: Restaurant name.
+    data_tests: []
+  - name: commission_pct
+    description: Commission pct.
+    data_tests: []
+  - name: onboarding_fee
+    description: Onboarding fee.
+    data_tests: []
+  - name: effective_from
+    description: Effective from.
+    data_tests: []
+  - name: effective_to
+    description: Effective to.
+    data_tests: []
+- name: stg_courier_shifts_incentives
+  description: Courier shift schedules, hourly compensation and peak-period incentive attributes. Shifts may cross
+    midnight.
+  columns:
+  - name: shift_id
+    description: Unique courier shift identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: courier_id
+    description: Unique courier identifier or courier reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_couriers')
+          field: courier_id
+  - name: city
+    description: City.
+    data_tests: []
+  - name: vehicle_type
+    description: Vehicle type.
+    data_tests: []
+  - name: shift_start_ts
+    description: Shift start ts.
+    data_tests: []
+  - name: shift_end_ts
+    description: Shift end ts.
+    data_tests: []
+  - name: base_hourly_rate
+    description: Base hourly rate.
+    data_tests: []
+  - name: peak_bonus_per_order
+    description: Peak bonus per order.
+    data_tests: []
+- name: stg_support_refunds_disputes
+  description: Customer support tickets with refund or dispute details. Order identifiers have been standardised
+    in Silver.
+  columns:
+  - name: ticket_id
+    description: Unique support ticket identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: Unique order identifier or order reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: reason
+    description: Reason.
+    data_tests: []
+  - name: refund_amount
+    description: Refund amount.
+    data_tests: []
+  - name: status
+    description: Status.
+    data_tests: []
+  - name: created_at
+    description: Created at.
+    data_tests: []
+- name: stg_marketing_campaigns_promos
+  description: Campaign and promotion eligibility rules. Promo codes have been normalised in Silver.
+  columns:
+  - name: campaign_promo_id
+    description: Unique campaign or promotion identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: campaign_name
+    description: Campaign name.
+    data_tests: []
+  - name: promo_code
+    description: Promo code.
+    data_tests: []
+  - name: discount_type
+    description: Discount type.
+    data_tests: []
+  - name: discount_value
+    description: Discount value.
+    data_tests: []
+  - name: min_order_subtotal
+    description: Min order subtotal.
+    data_tests: []
+  - name: start_date
+    description: Start date.
+    data_tests: []
+  - name: end_date
+    description: End date.
+    data_tests: []
+  - name: target_city
+    description: Target city.
+    data_tests: []

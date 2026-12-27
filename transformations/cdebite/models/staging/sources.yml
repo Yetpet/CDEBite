@@ -1,0 +1,38 @@
+version: 2
+sources:
+- name: raw_postgres
+  schema: raw
+  description: Silver-curated PostgreSQL transactional tables loaded into the Redshift raw schema.
+  tables:
+  - name: users
+    description: Customer profiles, contact attributes, signup time and current account status.
+  - name: restaurants
+    description: Restaurant profile, location, cuisine and preparation-time attributes.
+  - name: couriers
+    description: Current courier profile and vehicle attributes.
+  - name: orders
+    description: Order-level transactions, amounts, assignments, statuses and lifecycle timestamps.
+  - name: order_items
+    description: Item-line records associated with orders; multiple rows per order are expected.
+  - name: payments
+    description: Individual payment attempts associated with orders; retries create multiple rows per order.
+- name: raw_google_drive
+  schema: raw
+  description: Silver-curated static operational and commercial spreadsheet datasets.
+  tables:
+  - name: restuarant_commission_contracts
+    description: Restaurant commission terms with effective date ranges; source spelling is retained.
+  - name: courier_shifts_incentives
+    description: Courier shift start/end times, base hourly rate and per-order peak bonus rate.
+  - name: support_refunds_disputes
+    description: Support tickets and refund amounts; ticket status determines approved versus pending amount.
+  - name: marketing_campaigns_promos
+    description: Campaign promo codes, discount rules, dates and target city.
+- name: raw_s3
+  schema: raw
+  description: Silver-curated event and courier telemetry sourced from partitioned Parquet datasets.
+  tables:
+  - name: app_events
+    description: Application journey events; order and restaurant identifiers can be null for early funnel events.
+  - name: driver_gps_pings
+    description: Courier GPS telemetry at ping grain; duplicate ping IDs are deduplicated in Silver.

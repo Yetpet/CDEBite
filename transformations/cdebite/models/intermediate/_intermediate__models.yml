@@ -1,0 +1,143 @@
+version: 2
+
+models:
+  - name: int_order_items_aggregated
+    description: One row per order, aggregating item lines before joining to order-grain reporting models.
+    columns:
+      - name: order_id
+        description: Parent order key; this model grain is one row per order with at least one item.
+        data_tests: [not_null, unique]
+      - name: order_item_line_count
+        description: Number of source item rows for the order.
+      - name: total_item_quantity
+        description: Sum of item quantities for the order.
+      - name: item_subtotal_amount
+        description: Sum of line_total; retained for reconciliation with the source order subtotal.
+
+  - name: int_payment_attempts
+    description: One row per payment record/attempt. observed_attempt_sequence provides a deterministic sequence per order, without collapsing retries.
+    columns:
+      - name: payment_id
+        description: Source payment-attempt identifier and model grain.
+        data_tests: [not_null, unique]
+      - name: order_id
+        description: Order associated with this payment attempt.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: observed_attempt_sequence
+        description: Deterministic row sequence by attempt_number, created_at, then payment_id.
+      - name: is_successful_attempt
+        description: True only for the observed source status succeeded.
+      - name: is_retry_attempt
+        description: True for payment rows after the first observed attempt for an order.
+
+  - name: int_payment_order_summary
+    description: One row per order with payment activity; summarizes attempts without summing attempt amounts as order revenue.
+    columns:
+      - name: order_id
+        description: Order key and model grain.
+        data_tests: [not_null, unique]
+      - name: payment_attempt_count
+        description: Number of payment attempts recorded for the order.
+      - name: successful_attempt_count
+        description: Number of attempts with source status succeeded.
+      - name: failed_attempt_count
+        description: Number of attempts not marked succeeded.
+      - name: retry_recovered
+        description: True when the first observed attempt failed and any later observed attempt succeeded.
+
+  - name: int_order_commission_contracts
+    description: One row per order, matching the latest-starting restaurant contract whose effective dates include placed_at. Contract end dates are treated as inclusive calendar dates.
+    columns:
+      - name: order_id
+        description: Order key and model grain.
+        data_tests: [not_null, unique]
+      - name: contract_id
+        description: Matched contract identifier; null if no effective contract matched.
+      - name: commission_pct
+        description: Contract commission rate in percentage points, for example 25 means 25 percent.
+
+  - name: int_courier_shift_costs
+    description: One row per scheduled courier shift, computing elapsed shift hours from full timestamps and base cost. Peak bonus remains a rate and is not allocated to orders.
+    columns:
+      - name: shift_id
+        description: Shift key and model grain.
+        data_tests: [not_null, unique]
+      - name: shift_duration_hours
+        description: Elapsed seconds between shift timestamps divided by 3600; supports overnight shifts.
+      - name: base_shift_cost
+        description: Shift duration multiplied by base hourly rate; excludes peak bonuses.
+      - name: peak_bonus_per_order
+        description: Source bonus rate per qualifying order; not a calculated total bonus.
+
+  - name: int_refunds_standardised
+    description: One row per support ticket. Only approved ticket amounts are designated approved refunds; pending amounts remain separate.
+    columns:
+      - name: ticket_id
+        description: Support ticket key and model grain.
+        data_tests: [not_null, unique]
+      - name: order_id
+        description: Standardised order key from Silver.
+      - name: refund_status
+        description: Lowercase source ticket status.
+      - name: approved_refund_amount
+        description: Refund amount where the observed status is approved; otherwise zero.
+      - name: pending_refund_amount
+        description: Refund amount where the observed status is pending; otherwise zero.
+
+  - name: int_order_refund_summary
+    description: One row per order with support tickets, aggregating tickets before joining to order-level facts.
+    columns:
+      - name: order_id
+        description: Order key and model grain.
+        data_tests: [not_null, unique]
+      - name: refund_ticket_count
+        description: Number of support tickets associated with the order.
+      - name: approved_refund_amount
+        description: Sum of ticket amounts marked approved.
+      - name: pending_refund_amount
+        description: Sum of ticket amounts marked pending; excluded from approved refund measures.
+
+  - name: int_app_events_enriched
+    description: One row per app event with campaign attribution when promo, event date and target city match a campaign. Event properties remain source JSON text.
+    columns:
+      - name: event_id
+        description: Event key and model grain.
+        data_tests: [not_null, unique]
+      - name: campaign_promo_id
+        description: Campaign matched by normalized promo code, inclusive campaign dates and target city when specified; null when unmatched.
+
+  - name: int_session_funnel
+    description: Exactly one row per non-null session_id. Stage flags indicate whether each event type occurred at any point in that session; earliest matching campaign is used for optional attribution.
+    columns:
+      - name: session_id
+        description: Application session identifier and model grain.
+        data_tests: [not_null, unique]
+      - name: reached_app_opened
+        description: 1 when the session contains an app_opened event, else 0.
+      - name: reached_restaurant_viewed
+        description: 1 when the session contains a restaurant_viewed event, else 0.
+      - name: reached_item_added
+        description: 1 when the session contains an item_added event, else 0.
+      - name: reached_checkout_started
+        description: 1 when the session contains a checkout_started event, else 0.
+      - name: reached_order_placed
+        description: 1 when the session contains an order_placed event, else 0.
+      - name: session_user_count
+        description: Number of distinct non-null users observed in the session; user_id is exposed only when exactly one user is present.
+      - name: campaign_promo_id
+        description: Earliest campaign matched in the session; attribution is descriptive and does not prove campaign causality.
+
+  - name: int_gps_pings_enriched
+    description: One row per Silver-deduplicated GPS ping with ingestion latency, event date and coordinate validity flag.
+    columns:
+      - name: ping_id
+        description: GPS event key and model grain.
+        data_tests: [not_null, unique]
+      - name: ingestion_latency_seconds
+        description: Seconds between event ping_timestamp and received_at; negative values indicate timestamp anomalies.
+      - name: has_valid_coordinates
+        description: True when latitude and longitude fall within global coordinate bounds.

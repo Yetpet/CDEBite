@@ -1,0 +1,107 @@
+version: 2
+models:
+- name: stg_app_events
+  description: Customer application events at event grain. order_id and restaurant_id may be null for journey events.
+  columns:
+  - name: event_id
+    description: Candidate unique application event identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: session_id
+    description: Session id.
+    data_tests: []
+  - name: user_id
+    description: Unique customer identifier.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_users')
+          field: user_id
+  - name: order_id
+    description: Unique order identifier or order reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: restaurant_id
+    description: Unique restaurant identifier or restaurant reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_restaurants')
+          field: restaurant_id
+  - name: event_name
+    description: Event name.
+    data_tests: []
+  - name: event_timestamp
+    description: Event timestamp.
+    data_tests: []
+  - name: ingested_at
+    description: Ingested at.
+    data_tests: []
+  - name: promo_code
+    description: Promo code.
+    data_tests: []
+  - name: device_platform
+    description: Device platform.
+    data_tests: []
+  - name: app_version
+    description: App version.
+    data_tests: []
+  - name: city
+    description: City.
+    data_tests: []
+  - name: event_properties
+    description: Event properties.
+    data_tests: []
+- name: stg_driver_gps_pings
+  description: Courier GPS telemetry at ping grain. Silver applies the validated ping_id deduplication rule.
+  columns:
+  - name: ping_id
+    description: Candidate unique GPS ping identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: courier_id
+    description: Unique courier identifier or courier reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_couriers')
+          field: courier_id
+  - name: order_id
+    description: Unique order identifier or order reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: ping_timestamp
+    description: Ping timestamp.
+    data_tests: []
+  - name: received_at
+    description: Received at.
+    data_tests: []
+  - name: latitude
+    description: Latitude.
+    data_tests: []
+  - name: longitude
+    description: Longitude.
+    data_tests: []
+  - name: speed_kmh
+    description: Speed kmh.
+    data_tests: []
+  - name: heading_deg
+    description: Heading deg.
+    data_tests: []
+  - name: accuracy_m
+    description: Accuracy m.
+    data_tests: []
+  - name: courier_status
+    description: Courier status.
+    data_tests: []
+  - name: battery_pct
+    description: Battery pct.
+    data_tests: []

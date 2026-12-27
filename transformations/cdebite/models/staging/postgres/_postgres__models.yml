@@ -1,0 +1,235 @@
+version: 2
+models:
+- name: stg_users
+  description: Customer account, contact, registration and current account-status attributes.
+  columns:
+  - name: user_id
+    description: Unique customer identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: full_name
+    description: Full name.
+    data_tests: []
+  - name: email
+    description: Email.
+    data_tests: []
+  - name: phone_number
+    description: Phone number.
+    data_tests: []
+  - name: city
+    description: City.
+    data_tests: []
+  - name: signup_at
+    description: Signup at.
+    data_tests: []
+  - name: account_status
+    description: Account status.
+    data_tests: []
+  - name: updated_at
+    description: Updated at.
+    data_tests: []
+- name: stg_restaurants
+  description: Restaurant profile, cuisine, city, location and average preparation-time attributes.
+  columns:
+  - name: restaurant_id
+    description: Unique restaurant identifier or restaurant reference.
+    data_tests:
+    - not_null
+    - unique
+  - name: restaurant_name
+    description: Restaurant name.
+    data_tests: []
+  - name: cuisine_type
+    description: Cuisine type.
+    data_tests: []
+  - name: city
+    description: City.
+    data_tests: []
+  - name: street_address
+    description: Street address.
+    data_tests: []
+  - name: latitude
+    description: Latitude.
+    data_tests: []
+  - name: longitude
+    description: Longitude.
+    data_tests: []
+  - name: avg_prep_time_mins
+    description: Avg prep time mins.
+    data_tests: []
+  - name: is_active
+    description: Is active.
+    data_tests: []
+  - name: created_at
+    description: Created at.
+    data_tests: []
+  - name: updated_at
+    description: Updated at.
+    data_tests: []
+- name: stg_couriers
+  description: Courier profile and operational attributes.
+  columns:
+  - name: courier_id
+    description: Unique courier identifier or courier reference.
+    data_tests:
+    - not_null
+    - unique
+  - name: full_name
+    description: Full name.
+    data_tests: []
+  - name: phone_number
+    description: Phone number.
+    data_tests: []
+  - name: city
+    description: City.
+    data_tests: []
+  - name: vehicle_type
+    description: Vehicle type.
+    data_tests: []
+  - name: created_at
+    description: Created at.
+    data_tests: []
+- name: stg_orders
+  description: Order-level transaction, amount, assignment, status and lifecycle timestamp attributes.
+  columns:
+  - name: order_id
+    description: Unique order identifier or order reference.
+    data_tests:
+    - not_null
+    - unique
+  - name: user_id
+    description: Unique customer identifier.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_users')
+          field: user_id
+  - name: restaurant_id
+    description: Unique restaurant identifier or restaurant reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_restaurants')
+          field: restaurant_id
+  - name: delivery_latitude
+    description: Delivery latitude.
+    data_tests: []
+  - name: delivery_longitude
+    description: Delivery longitude.
+    data_tests: []
+  - name: courier_id
+    description: Unique courier identifier or courier reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_couriers')
+          field: courier_id
+  - name: promo_code
+    description: Promo code.
+    data_tests: []
+  - name: order_status
+    description: Order status.
+    data_tests: []
+  - name: subtotal_amount
+    description: Subtotal amount.
+    data_tests: []
+  - name: delivery_fee
+    description: Delivery fee.
+    data_tests: []
+  - name: discount_amount
+    description: Discount amount.
+    data_tests: []
+  - name: total_amount
+    description: Total amount.
+    data_tests: []
+  - name: placed_at
+    description: Placed at.
+    data_tests: []
+  - name: preparing_at
+    description: Preparing at.
+    data_tests: []
+  - name: picked_up_at
+    description: Picked up at.
+    data_tests: []
+  - name: delivered_at
+    description: Delivered at.
+    data_tests: []
+  - name: cancelled_at
+    description: Cancelled at.
+    data_tests: []
+  - name: updated_at
+    description: Updated at.
+    data_tests: []
+- name: stg_order_items
+  description: Individual food-item lines associated with customer orders.
+  columns:
+  - name: order_item_id
+    description: Unique order-item line identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: Unique order identifier or order reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: item_name
+    description: Item name.
+    data_tests: []
+  - name: item_category
+    description: Item category.
+    data_tests: []
+  - name: quantity
+    description: Quantity.
+    data_tests: []
+  - name: unit_price
+    description: Unit price.
+    data_tests: []
+  - name: line_total
+    description: Line total.
+    data_tests: []
+  - name: created_at
+    description: Created at.
+    data_tests: []
+- name: stg_payments
+  description: Individual payment transaction attempts associated with orders. Multiple rows per order are expected.
+  columns:
+  - name: payment_id
+    description: Unique payment-attempt record identifier.
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: Unique order identifier or order reference.
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: payment_method
+    description: Payment method.
+    data_tests: []
+  - name: payment_status
+    description: Payment status.
+    data_tests: []
+  - name: amount
+    description: Amount.
+    data_tests: []
+  - name: currency
+    description: Currency.
+    data_tests: []
+  - name: provider_txn_ref
+    description: Provider txn ref.
+    data_tests: []
+  - name: attempt_number
+    description: Attempt number.
+    data_tests: []
+  - name: created_at
+    description: Created at.
+    data_tests: []
+  - name: updated_at
+    description: Updated at.
+    data_tests: []

@@ -6,6 +6,7 @@
 *.key
 secrets/
 credentials/
+.venv/
 
 # AWS credentials
 .aws/
@@ -54,3 +55,8 @@ logs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
+
+tests/

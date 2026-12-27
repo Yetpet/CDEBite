@@ -1,0 +1,283 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Current customer attributes at one row per source user; no historical Type 2 tracking is implied.
+    columns:
+      - name: customer_id
+        description: Natural customer identifier.
+        data_tests: [not_null, unique]
+      - name: email
+        description: Trimmed lowercase email for consistent matching.
+      - name: signup_at
+        description: Source signup timestamp in UTC.
+
+  - name: dim_restaurants
+    description: Current restaurant attributes at one row per restaurant; contract history is maintained separately.
+    columns:
+      - name: restaurant_id
+        description: Natural restaurant identifier.
+        data_tests: [not_null, unique]
+      - name: restaurant_name
+        description: Restaurant display name.
+      - name: avg_prep_time_mins
+        description: Source-reported average preparation time in minutes.
+
+  - name: dim_couriers
+    description: Current courier attributes at one row per courier; no historical Type 2 tracking is implied.
+    columns:
+      - name: courier_id
+        description: Natural courier identifier.
+        data_tests: [not_null, unique]
+      - name: vehicle_type
+        description: Source courier vehicle type.
+
+  - name: dim_campaigns
+    description: Static marketing campaign and promo eligibility rules at one row per campaign_promo_id.
+    columns:
+      - name: campaign_promo_id
+        description: Natural campaign/promotion identifier.
+        data_tests: [not_null, unique]
+      - name: promo_code
+        description: Uppercase normalized promo code.
+      - name: discount_type
+        description: Observed discount type, percentage or fixed_amount.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['percentage', 'fixed_amount']
+
+  - name: dim_restaurant_commission_contracts
+    description: Effective-dated restaurant commission agreements at one row per contract; historical rates are not collapsed into the restaurant dimension.
+    columns:
+      - name: contract_id
+        description: Natural contract identifier.
+        data_tests: [not_null, unique]
+      - name: restaurant_id
+        description: Restaurant associated with the contract.
+      - name: commission_pct
+        description: Percentage-point commission rate; divide by 100 when calculating a monetary commission.
+
+  - name: dim_date
+    description: Calendar attributes for dates observed across orders, items, payments, support tickets, campaigns, contracts, shifts, app events and GPS events; this is an observed-date dimension, not a complete date spine.
+    columns:
+      - name: date_key
+        description: Integer YYYYMMDD key.
+        data_tests: [not_null, unique]
+      - name: date_day
+        description: Calendar date.
+        data_tests: [not_null, unique]
+      - name: day_of_week_sunday_zero
+        description: Redshift day-of-week index where Sunday is zero.
+
+  - name: fct_orders
+    description: One row per transactional order. Child-grain datasets are joined only after aggregation to prevent order-value fan-out.
+    columns:
+      - name: order_id
+        description: Order key and fact grain.
+        data_tests: [not_null, unique]
+      - name: customer_id
+        description: Customer natural key.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: restaurant_id
+        description: Restaurant natural key.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_id
+      - name: courier_id
+        description: Assigned courier natural key; null is permitted for unassigned/cancelled orders.
+      - name: estimated_commission_amount
+        description: Subtotal multiplied by the effective contract percentage; null if no effective contract is matched.
+      - name: approved_refund_amount
+        description: Approved ticket refunds aggregated to order grain; pending tickets are excluded.
+      - name: pending_refund_amount
+        description: Pending ticket amounts aggregated to order grain; not treated as approved refunds.
+      - name: estimated_delivery_and_commission_less_approved_refunds
+        description: Delivery fee plus estimated restaurant commission less approved support refunds; excludes discounts' allocation, courier costs, overhead, taxes and other costs, so it is not company profit.
+      - name: retry_recovered
+        description: True when an order's first observed payment failed and any later observed payment succeeded; null when there are no payment records.
+
+  - name: fct_order_items
+    description: One row per order-item line, retaining product, quantity and line amount detail.
+    columns:
+      - name: order_item_id
+        description: Item-line natural key and fact grain.
+        data_tests: [not_null, unique]
+      - name: order_id
+        description: Parent order key.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+
+  - name: fct_payment_attempts
+    description: One row per payment attempt. Payment attempts remain separate to support retry analysis and avoid double-counting order value.
+    columns:
+      - name: payment_id
+        description: Payment-attempt key and fact grain.
+        data_tests: [not_null, unique]
+      - name: order_id
+        description: Parent order key.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+      - name: payment_status
+        description: Observed status; known values in the profiled dataset are succeeded and failed.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['succeeded', 'failed']
+      - name: observed_attempt_sequence
+        description: Deterministic order-local sequence derived from attempt_number, timestamp and payment_id.
+
+  - name: fct_refunds
+    description: One row per support ticket. Ticket status is preserved and approved/pending amounts are separate.
+    columns:
+      - name: ticket_id
+        description: Support ticket key and fact grain.
+        data_tests: [not_null, unique]
+      - name: order_id
+        description: Associated order key.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+      - name: refund_status
+        description: Observed ticket status, approved or pending in the profiled data.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['approved', 'pending']
+
+  - name: fct_courier_shifts
+    description: One row per courier shift. Base shift cost is calculated from full shift timestamps and hourly rate; per-order peak bonus remains a rate.
+    columns:
+      - name: shift_id
+        description: Shift key and fact grain.
+        data_tests: [not_null, unique]
+      - name: courier_id
+        description: Courier associated with the shift.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_couriers')
+                field: courier_id
+      - name: shift_duration_hours
+        description: Elapsed shift duration in hours, including overnight hours.
+      - name: base_shift_cost
+        description: Shift hours times base hourly rate; does not include peak bonus.
+
+  - name: fct_app_events
+    description: One row per Silver event_id, preserving event-level journey data and nullable order references.
+    columns:
+      - name: event_id
+        description: Event key and fact grain.
+        data_tests: [not_null, unique]
+      - name: session_id
+        description: Application session identifier; nullable if absent in source.
+      - name: event_name
+        description: Observed app journey event.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['app_opened', 'restaurant_viewed', 'item_added', 'checkout_started', 'order_placed']
+
+  - name: fct_driver_gps_pings
+    description: One row per Silver-deduplicated ping_id, retaining telemetry and coordinate validity flags.
+    columns:
+      - name: ping_id
+        description: GPS ping key and fact grain.
+        data_tests: [not_null, unique]
+      - name: courier_id
+        description: Courier associated with the ping.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_couriers')
+                field: courier_id
+      - name: has_valid_coordinates
+        description: Indicates whether the coordinates are within global latitude/longitude limits.
+
+  - name: mart_order_performance
+    description: One row per order with restaurant context and preparation/transit durations where timestamps support calculation.
+    columns:
+      - name: order_id
+        description: Order grain.
+        data_tests: [not_null, unique]
+      - name: order_status
+        description: "Source order status: delivered, cancelled, picked_up, preparing or placed in the profiled dataset."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'cancelled', 'picked_up', 'preparing', 'placed']
+      - name: courier_transit_minutes
+        description: Minutes from pickup to delivery; null if either timestamp is absent.
+
+  - name: mart_restaurant_performance
+    description: One row per restaurant and order month, aggregating order counts and order financial measures.
+    columns:
+      - name: restaurant_id
+        description: Restaurant key.
+        data_tests: [not_null]
+      - name: order_month
+        description: Month bucket based on order placed date.
+      - name: total_order_amount_all_statuses
+        description: All-status sum of source order total_amount; it is not recognized restaurant revenue.
+      - name: delivered_order_amount
+        description: Sum of source order total_amount only for delivered orders.
+
+  - name: mart_payment_performance
+    description: One row per payment month, method and observed attempt sequence, reporting attempt-level success rates.
+    columns:
+      - name: payment_month
+        description: Month based on payment attempt creation timestamp.
+      - name: payment_method
+        description: Source payment method.
+      - name: observed_attempt_sequence
+        description: Order-local attempt sequence used for retry comparison.
+      - name: attempt_success_rate
+        description: Successful attempts divided by all attempts in this grouping.
+
+  - name: mart_order_profitability
+    description: One row per order exposing a limited estimated delivery-and-commission component. It is not full contribution margin or company profitability.
+    columns:
+      - name: order_id
+        description: Order grain.
+        data_tests: [not_null, unique]
+      - name: estimated_delivery_and_commission_less_approved_refunds
+        description: Delivery fee plus estimated commission less approved refunds; excludes discount allocation, courier cost, taxes, overhead and other costs.
+
+  - name: mart_courier_performance
+    description: One row per courier and month. Delivery and shift aggregates are calculated independently before joining to avoid fan-out.
+    columns:
+      - name: courier_id
+        description: Courier key.
+        data_tests: [not_null]
+      - name: activity_month
+        description: Month based on delivery date for orders and shift start date for shifts.
+      - name: base_shift_cost
+        description: Sum of base shift costs; peak bonus is not included or allocated to orders.
+      - name: average_peak_bonus_per_order_rate
+        description: Average source bonus rate across shifts in the month; not total bonus expenditure.
+
+  - name: mart_marketing_funnel
+    description: One row per attributed campaign/promo and session month; counts session reach for each funnel event and reports app-to-order conversion.
+    columns:
+      - name: campaign_promo_id
+        description: Earliest campaign matched in the session; null denotes sessions without a matched campaign.
+      - name: session_month
+        description: Month of session start.
+      - name: session_count
+        description: Number of sessions in the campaign/month grouping.
+      - name: app_to_order_conversion_rate
+        description: Sessions with order_placed divided by sessions with app_opened; attribution is not causal.

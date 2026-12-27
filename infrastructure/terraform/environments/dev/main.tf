@@ -10,6 +10,7 @@ module "iam" {
     aws_cloudwatch_log_group.airflow.arn,
     aws_cloudwatch_log_group.airbyte.arn
   ]
+  ecr_repository_arn = module.ecr.repository_arn
 
   tags = {
     Project     = "CDEBite"
@@ -54,12 +55,30 @@ resource "aws_cloudwatch_log_group" "airbyte" {
   }
 }
 
-resource "aws_iam_openid_connect_provider" "github" {
-  url = "https://token.actions.githubusercontent.com"
 
-  client_id_list = [
-    "sts.amazonaws.com"
-  ]
+module "networking" {
+  source = "../../modules/networking"
+
+  project_name               = "cdebite"
+  environment                = "dev"
+  vpc_cidr                   = "10.20.0.0/16"
+  public_subnet_cidr         = "10.20.1.0/24"
+  availability_zone          = "eu-west-1a"
+  redshift_subnet_cidr       = "10.20.2.0/24"
+  redshift_availability_zone = "eu-west-1b"
+  redshift_allowed_cidr      = "102.88.108.151/32"
+
+  tags = {
+    Project     = "CDEBite"
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+  }
+}
+
+module "ecr" {
+  source = "../../modules/ecr"
+
+  repository_name = "cdebite-airflow"
 
   tags = {
     Project     = "CDEBite"
@@ -69,38 +88,20 @@ resource "aws_iam_openid_connect_provider" "github" {
 }
 
 
-resource "aws_iam_role" "github_actions" {
-  name = "cdebite-github-actions-role"
+# module "ec2" {
+#   source = "../../modules/ec2"
 
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
+#   project_name          = "cdebite"
+#   environment           = "dev"
+#   instance_type         = "m7i-flex.large"
+#   subnet_id             = module.networking.public_subnet_id
+#   security_group_id     = module.networking.security_group_id
+#   instance_profile_name = module.iam.ec2_instance_profile_name
+#   root_volume_size      = 50
 
-    Statement = [
-      {
-        Effect = "Allow"
-
-        Principal = {
-          Federated = aws_iam_openid_connect_provider.github.arn
-        }
-
-        Action = "sts:AssumeRoleWithWebIdentity"
-
-        Condition = {
-          StringEquals = {
-            "token.actions.githubusercontent.com:aud"                 = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub"                 = "repo:Yetpet@50325572/CDEBite@1496710701:ref:refs/heads/main"
-            "token.actions.githubusercontent.com:repository_id"       = "1496710701"
-            "token.actions.githubusercontent.com:repository_owner_id" = "50325572"
-            "token.actions.githubusercontent.com:ref"                 = "refs/heads/main"
-          }
-        }
-      }
-    ]
-  })
-
-  tags = {
-    Project     = "CDEBite"
-    Environment = "dev"
-    ManagedBy   = "Terraform"
-  }
-}
+#   tags = {
+#     Project     = "CDEBite"
+#     Environment = "dev"
+#     ManagedBy   = "Terraform"
+#   }
+# }
