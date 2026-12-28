@@ -88,6 +88,17 @@ module "ecr" {
 }
 
 
+module "redshift" {
+  source = "../../modules/redshift"
+
+  namespace_name    = "cdebite-dev"
+  workgroup_name    = "cdebite-dev-workgroup"
+  db_name           = "dev"
+  admin_username    = "admin"
+  redshift_role_arn = module.iam.redshift_role_arn
+  security_group_id = module.networking.redshift_security_group_id
+}
+
 # module "ec2" {
 #   source = "../../modules/ec2"
 

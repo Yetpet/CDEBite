@@ -112,6 +112,8 @@ The loading process:
 
 This approach separates data preparation from target replacement and helps prevent partially completed dataset loads.
 
+
+
 ## 7. dbt Testing
 
 dbt provides warehouse transformation validation.
@@ -125,7 +127,7 @@ The project contains:
 - Model-level tests.
 - Singular SQL data tests.
 
-The latest successful dbt build reported:
+The latest successful development dbt build reported:
 
 | Metric | Result |
 |---|---:|
@@ -138,6 +140,8 @@ The latest successful dbt build reported:
 | SKIP | 0 |
 
 Execution completed successfully.
+
+The dbt build and its tests are executed and verified through the Airflow development pipeline. GitHub Actions currently focuses on Python quality checks and automated container image publication. Separate dbt execution within GitHub Actions is not part of the current CI design.
 
 ## 8. End-to-End Integration Testing
 
@@ -212,11 +216,14 @@ remaining_staging_tables = 0
 
 The `raw_stage` schema was preserved.
 
+
+
 ## 11. Test Evidence Summary
 
 | Area | Evidence | Status |
 |---|---|---|
 | Python tests | 6 passed | Verified |
+| Python linting | Ruff checks passed | Verified |
 | Bronze validation | Airflow task success | Verified |
 | Silver processing | Airflow task success | Verified |
 | Redshift loading | 12 datasets, 234,961 rows | Verified |
@@ -224,21 +231,30 @@ The `raw_stage` schema was preserved.
 | Airflow integration | 8 tasks successful | Verified |
 | `load_time` coverage | 31 tables | Verified |
 | Staging cleanup | 0 remaining tables | Verified |
+| GitHub Actions CI | Automated Ruff and pytest execution | Verified |
+| Docker image build | Successful CI image build | Verified |
+| AWS OIDC authentication | Successful workflow authentication | Verified |
+| ECR publication | Commit-SHA-tagged image published | Verified |
+
+
+
+
 
 ## 12. Known Limitations and Further Improvements
 
-The current validation results demonstrate successful execution in the development environment.
+The current validation results demonstrate successful execution in the development environment, alongside implemented CI/CD quality checks and container image publication.
 
 The following areas remain candidates for further hardening:
 
-- Automated CI execution of Python and dbt tests.
-- Automated container image build and publication.
+- Automated dbt build and data-test execution within GitHub Actions.
 - Formal failure-injection and recovery testing.
 - Automated monitoring and alerting.
 - Long-term retention policies for staging and processing artefacts.
-- Dedicated production deployment and rollback procedures.
+- Automated deployment of published container images to a continuously running production Airflow environment.
+- Production release, rollback and recovery procedures.
 
 These improvements should be distinguished from functionality already implemented and verified.
+
 
 ## 13. Conclusion
 

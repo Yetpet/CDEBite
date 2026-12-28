@@ -228,7 +228,7 @@ Warehouse schema: `raw`
 
 ### 5.3 support_refunds_disputes
 
-**Description:** Support tickets and refund amounts. Ticket status determines approved versus pending amount.
+**Description:** Support tickets and refund amounts. Records support tickets, refund amounts and their associated status.
 
 **Grain:** One record per support ticket.
 
